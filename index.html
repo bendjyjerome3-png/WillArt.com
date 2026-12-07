@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>willerArt.com — Willer Fils-Aimé</title>
+  <title>willerArt.com</title>
   <style>
     :root {
       --bg: #111113;
@@ -69,7 +69,7 @@
       gap: 6px;
     }
 
-    button:disabled, .btn-link.disabled { opacity: 0.45; pointer-events: none; cursor: not-allowed; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: var(--accent); color: var(--accent-dark); }
     .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
     .btn-wa { background: #16a34a; color: #ffffff; }
@@ -77,28 +77,14 @@
     .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
 
     header {
-      padding: 40px 18px 28px;
+      padding: 36px 18px 26px;
       text-align: center;
       border-bottom: 1px solid var(--border);
       background: linear-gradient(180deg, #18181c 0%, #111113 100%);
     }
 
-    header h1 { font-size: 2rem; margin-bottom: 4px; }
-    .roles { color: var(--accent); font-weight: 600; font-size: 0.92rem; margin-bottom: 4px; }
-    .tagline { font-style: italic; color: var(--text); font-size: 0.92rem; margin-bottom: 16px; }
-
-    .bio {
-      max-width: 780px;
-      margin: 0 auto;
-      text-align: left;
-      white-space: pre-line;
-      color: var(--muted);
-      font-size: 0.94rem;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 20px;
-    }
+    header h1 { font-size: 1.95rem; margin-bottom: 6px; color: var(--accent); }
+    header p { color: var(--muted); max-width: 680px; margin: 0 auto; font-size: 0.94rem; }
 
     main { max-width: 1160px; margin: 0 auto; padding: 30px 18px 64px; }
 
@@ -155,7 +141,8 @@
     .sold { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.35); }
 
     .card-title { font-size: 1.08rem; font-weight: 700; margin-bottom: 6px; }
-    .card-desc { font-size: 0.86rem; color: var(--muted); margin-bottom: 12px; }
+    .card-desc { font-size: 0.86rem; color: var(--muted); margin-bottom: 10px; }
+    .card-price { font-size: 1.15rem; font-weight: 800; color: var(--accent); margin-top: auto; margin-bottom: 10px; }
 
     .stats-row {
       display: flex;
@@ -166,8 +153,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 6px 10px;
-      margin-top: auto;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .action-grid {
@@ -320,22 +306,20 @@
   </nav>
 
   <header>
-    <h1>Willer Fils-Aimé</h1>
-    <p class="roles">Artist • Painter • Songwriter • Author • Designer</p>
-    <p class="tagline">Creating, inspiring, and preserving culture since 1975.</p>
-    <div class="bio" id="bio-box"></div>
+    <h1>willerArt.com</h1>
+    <p id="t-header-sub">Art showcase &amp; direct contact gallery. Tap Admin (2026) to add items.</p>
   </header>
 
   <main>
     <div class="section-top">
-      <h2 id="t-gallery-heading">Artworks Gallery</h2>
-      <span class="pill" id="count-pill"></span>
+      <h2 id="t-gallery-heading">Gallery</h2>
+      <span class="pill" id="count-pill">0</span>
     </div>
 
     <section class="gallery" id="gallery"></section>
 
     <section class="panel hidden" id="orders-panel">
-      <h3 id="t-orders-heading">My Inquiries &amp; Reviews</h3>
+      <h3 id="t-orders-heading">My Contacts &amp; Reviews</h3>
       <p class="card-desc" id="orders-user-info" style="margin-bottom: 6px;"></p>
       <div id="orders-list"></div>
     </section>
@@ -343,22 +327,23 @@
     <section class="panel hidden" id="admin-panel">
       <div class="section-top" style="margin-bottom: 8px;">
         <div>
-          <h3 id="t-admin-heading">Admin Gallery Manager (PIN 2026 Only)</h3>
-          <p class="card-desc" style="margin-bottom: 0;" id="t-admin-sub">Only Admin can add, toggle status, or delete artworks.</p>
+          <h3 id="t-admin-heading">Admin Panel (PIN 2026 Only)</h3>
+          <p class="card-desc" style="margin-bottom: 0;" id="t-admin-sub">Only Admin can add, change status, or delete items.</p>
         </div>
         <div style="display: flex; gap: 8px;">
-          <button type="button" class="btn-secondary btn-sm" onclick="resetDefaultGallery()">Reset</button>
+          <button type="button" class="btn-secondary btn-sm" onclick="clearAllItems()">Clear All</button>
           <button type="button" class="btn-secondary btn-sm" onclick="closeAdminPanel()"><span id="t-close">Close</span></button>
         </div>
       </div>
 
       <div class="grid-form">
-        <input type="text" id="art-title" placeholder="Artwork title" />
+        <input type="text" id="art-title" placeholder="Item name" />
+        <input type="text" id="art-price" placeholder="Price (e.g. $250)" />
         <input type="file" id="art-file" accept="image/*" />
-        <input type="text" id="art-desc" placeholder="Artwork description" />
+        <input type="text" id="art-desc" placeholder="Short description" />
       </div>
       <div style="margin-top: 10px;">
-        <button type="button" class="btn-primary btn-sm" onclick="addNewArtwork()">+ <span id="t-add-art">Add Artwork</span></button>
+        <button type="button" class="btn-primary btn-sm" onclick="addNewItem()">+ <span id="t-add-art">Add Item</span></button>
       </div>
 
       <div id="admin-list" style="margin-top: 14px;"></div>
@@ -366,7 +351,7 @@
   </main>
 
   <footer>
-    <p>© <span id="yr"></span> willerArt.com — Willer Fils-Aimé</p>
+    <p>© <span id="yr"></span> willerArt.com</p>
   </footer>
 
   <!-- Account Modal (Password twice) -->
@@ -404,7 +389,7 @@
   <div class="modal-bg" id="zoom-modal">
     <div class="modal zoom-modal">
       <div class="modal-head">
-        <h3 id="zoom-title">Artwork Preview</h3>
+        <h3 id="zoom-title">Preview</h3>
         <div style="display: flex; gap: 6px;">
           <button type="button" class="btn-secondary btn-sm" onclick="stepBack()">← <span class="t-back-lbl">Back</span></button>
           <button type="button" class="btn-secondary btn-sm" onclick="closeModal('zoom-modal')">✕</button>
@@ -418,7 +403,7 @@
         <a id="zoom-download-link" class="btn-primary btn-sm" download>Download Image</a>
       </div>
       <div class="zoom-stage">
-        <img id="zoom-img" src="" alt="Zoomed Artwork" />
+        <img id="zoom-img" src="" alt="Zoomed Image" />
       </div>
     </div>
   </div>
@@ -427,7 +412,7 @@
   <div class="modal-bg" id="review-modal">
     <div class="modal">
       <div class="modal-head">
-        <h3 id="t-leave-review">Leave a Buyer Review</h3>
+        <h3 id="t-leave-review">Leave a Review</h3>
         <div style="display: flex; gap: 6px;">
           <button type="button" class="btn-secondary btn-sm" onclick="stepBack()">← <span class="t-back-lbl">Back</span></button>
           <button type="button" class="btn-secondary btn-sm" onclick="closeModal('review-modal')">✕</button>
@@ -446,7 +431,541 @@
       </div>
       <div class="field">
         <label for="rev-text">Your Review</label>
-        <textarea id="rev-text" rows="3" placeholder="Share your experience with this artwork..."></textarea>
+        <textarea id="rev-text" rows="3" placeholder="Share your experience..."></textarea>
       </div>
       <p class="error-msg" id="rev-err"></p>
-      <button type="button" class="btn-primary
+      <button type="button" class="btn-primary" style="width: 100%;" onclick="submitReview()"><span id="t-post-review">Post Review</span></button>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PIN = "2026";
+    const WHATSAPP_NUMBER = "50900000000";
+    const CONTACT_EMAIL = "contact@willerart.com";
+    const STORAGE_KEY = "willerart_admin_only_v1";
+
+    const I18N = {
+      en: {
+        back: "Back",
+        createAcct: "Create Account",
+        signOut: "Sign Out",
+        admin: "Admin (2026)",
+        headerSub: "Direct contact gallery. Tap Admin (2026) to add items.",
+        galleryHeading: "Gallery",
+        ordersHeading: "My Contacts & Reviews",
+        adminHeading: "Admin Panel (PIN 2026 Only)",
+        adminSub: "Only Admin can add, toggle status, or delete items.",
+        close: "Close",
+        addArt: "Add Item",
+        contactWhatsApp: "WhatsApp",
+        contactEmail: "Email",
+        zoomDownload: "Zoom & Download",
+        viewsLabel: "Views",
+        buyersLabel: "Contacts",
+        leaveReview: "Leave Review",
+        postReview: "Post Review",
+        saveAcct: "Save Account & Continue",
+        emptyGallery: "No items added yet. Open Admin (2026) to add an item."
+      },
+      ht: {
+        back: "Retounen",
+        createAcct: "Kreye Kont",
+        signOut: "Dekonekte",
+        admin: "Admin (2026)",
+        headerSub: "Galeri kontak dirèk. Klike Admin (2026) pou ajoute atik.",
+        galleryHeading: "Galeri",
+        ordersHeading: "Kontak Mwen & Avi Mwen",
+        adminHeading: "Pannèl Admin (PIN 2026 Sèlman)",
+        adminSub: "Sèl Admin nan ki ka ajoute, chanje estati, oswa efase atik.",
+        close: "Fèmen",
+        addArt: "Ajoute Atik",
+        contactWhatsApp: "WhatsApp",
+        contactEmail: "Email",
+        zoomDownload: "Zoom & Telechaje",
+        viewsLabel: "Vizit",
+        buyersLabel: "Kontak",
+        leaveReview: "Bay Avi",
+        postReview: "Pibliye Avi",
+        saveAcct: "Sove Kont & Kontinye",
+        emptyGallery: "Pa gen atik poko. Louvri Admin (2026) pou ajoute atik."
+      },
+      fr: {
+        back: "Retour",
+        createAcct: "Créer un compte",
+        signOut: "Déconnexion",
+        admin: "Admin (2026)",
+        headerSub: "Galerie de contact direct. Ouvrez Admin (2026) pour ajouter.",
+        galleryHeading: "Galerie",
+        ordersHeading: "Mes contacts & avis",
+        adminHeading: "Panneau Admin (PIN 2026 uniquement)",
+        adminSub: "Seul l'administrateur peut ajouter, modifier ou supprimer.",
+        close: "Fermer",
+        addArt: "Ajouter l'article",
+        contactWhatsApp: "WhatsApp",
+        contactEmail: "Email",
+        zoomDownload: "Zoom & Télécharger",
+        viewsLabel: "Vues",
+        buyersLabel: "Contacts",
+        leaveReview: "Laisser un avis",
+        postReview: "Publier l'avis",
+        saveAcct: "Créer le compte & Continuer",
+        emptyGallery: "Aucun article ajouté. Ouvrez Admin (2026) pour ajouter."
+      },
+      es: {
+        back: "Volver",
+        createAcct: "Crear cuenta",
+        signOut: "Cerrar sesión",
+        admin: "Admin (2026)",
+        headerSub: "Galería de contacto directo. Abra Admin (2026) para agregar.",
+        galleryHeading: "Galería",
+        ordersHeading: "Mis contactos y reseñas",
+        adminHeading: "Panel Admin (Solo PIN 2026)",
+        adminSub: "Solo el administrador puede agregar, cambiar estado o eliminar.",
+        close: "Cerrar",
+        addArt: "Agregar artículo",
+        contactWhatsApp: "WhatsApp",
+        contactEmail: "Email",
+        zoomDownload: "Zoom y Descargar",
+        viewsLabel: "Vistas",
+        buyersLabel: "Contactos",
+        leaveReview: "Dejar reseña",
+        postReview: "Publicar reseña",
+        saveAcct: "Crear cuenta y continuar",
+        emptyGallery: "No hay artículos aún. Abra Admin (2026) para agregar."
+      },
+      pt: {
+        back: "Voltar",
+        createAcct: "Criar conta",
+        signOut: "Sair",
+        admin: "Admin (2026)",
+        headerSub: "Galeria de contato direto. Abra Admin (2026) para adicionar.",
+        galleryHeading: "Galeria",
+        ordersHeading: "Meus contatos e avaliações",
+        adminHeading: "Painel Admin (Apenas PIN 2026)",
+        adminSub: "Apenas o administrador pode adicionar, alterar status ou excluir.",
+        close: "Fechar",
+        addArt: "Adicionar item",
+        contactWhatsApp: "WhatsApp",
+        contactEmail: "Email",
+        zoomDownload: "Zoom e Baixar",
+        viewsLabel: "Visitas",
+        buyersLabel: "Contatos",
+        leaveReview: "Avaliar",
+        postReview: "Publicar avaliação",
+        saveAcct: "Criar conta e continuar",
+        emptyGallery: "Nenhum item adicionado. Abra Admin (2026) para adicionar."
+      }
+    };
+
+    let currentLang = localStorage.getItem("willerart_lang") || "en";
+    let items = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    let user = JSON.parse(localStorage.getItem("willerart_acct")) || null;
+    let savedContacts = JSON.parse(localStorage.getItem("willerart_contacts")) || [];
+    let modalStack = [];
+    let reviewTargetId = null;
+    let zoomLevel = 1;
+
+    document.getElementById("yr").textContent = new Date().getFullYear();
+    document.getElementById("lang-select").value = currentLang;
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+    }
+
+    function changeLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("willerart_lang", lang);
+      applyLabels();
+      drawGallery();
+      drawAccount();
+      drawAdmin();
+    }
+
+    function applyLabels() {
+      document.getElementById("t-back").textContent = t("back");
+      document.querySelectorAll(".t-back-lbl").forEach((el) => (el.textContent = t("back")));
+      document.getElementById("t-create-acct").textContent = t("createAcct");
+      document.getElementById("t-sign-out").textContent = t("signOut");
+      document.getElementById("t-admin").textContent = t("admin");
+      document.getElementById("t-header-sub").textContent = t("headerSub");
+      document.getElementById("t-gallery-heading").textContent = t("galleryHeading");
+      document.getElementById("t-orders-heading").textContent = t("ordersHeading");
+      document.getElementById("t-admin-heading").textContent = t("adminHeading");
+      document.getElementById("t-admin-sub").textContent = t("adminSub");
+      document.getElementById("t-close").textContent = t("close");
+      document.getElementById("t-add-art").textContent = t("addArt");
+      document.getElementById("t-acct-modal-title").textContent = t("createAcct");
+      document.getElementById("t-save-acct").textContent = t("saveAcct");
+      document.getElementById("t-leave-review").textContent = t("leaveReview");
+      document.getElementById("t-post-review").textContent = t("postReview");
+    }
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        localStorage.setItem("willerart_contacts", JSON.stringify(savedContacts));
+        if (user) localStorage.setItem("willerart_acct", JSON.stringify(user));
+        else localStorage.removeItem("willerart_acct");
+      } catch (e) {
+        alert("Storage full for large photos. Try a smaller image file.");
+      }
+    }
+
+    function openModal(id) {
+      if (modalStack[modalStack.length - 1] !== id) {
+        modalStack.push(id);
+      }
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+      modalStack = modalStack.filter((m) => m !== id);
+    }
+
+    function stepBack() {
+      const topModal = modalStack.pop();
+      if (topModal) {
+        document.getElementById(topModal).classList.remove("open");
+        const prevModal = modalStack[modalStack.length - 1];
+        if (prevModal) {
+          document.getElementById(prevModal).classList.add("open");
+        }
+        return;
+      }
+      if (!document.getElementById("admin-panel").classList.contains("hidden")) {
+        closeAdminPanel();
+        return;
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeAdminPanel() {
+      document.getElementById("admin-panel").classList.add("hidden");
+    }
+
+    function createAccount() {
+      const name = document.getElementById("u-name").value.trim();
+      const contact = document.getElementById("u-contact").value.trim();
+      const p1 = document.getElementById("u-pass1").value;
+      const p2 = document.getElementById("u-pass2").value;
+      const err = document.getElementById("auth-err");
+
+      if (!name || !contact || !p1 || !p2) {
+        err.textContent = "Complete all fields and type your password twice.";
+        return;
+      }
+      if (p1 !== p2) {
+        err.textContent = "The two passwords do not match.";
+        return;
+      }
+
+      err.textContent = "";
+      user = { name, contact };
+      persist();
+      closeModal("auth-modal");
+      drawAccount();
+      drawGallery();
+    }
+
+    function logout() {
+      user = null;
+      persist();
+      drawAccount();
+      drawGallery();
+    }
+
+    function recordContact(id, channel) {
+      const art = items.find((x) => x.id === id);
+      if (!art || art.status === "Sold") return;
+
+      art.buyersCount = (art.buyersCount || 0) + 1;
+
+      if (user) {
+        savedContacts.unshift({
+          code: "WA-" + Math.floor(10000 + Math.random() * 90000),
+          artId: art.id,
+          buyer: user.contact,
+          title: art.title,
+          price: art.price,
+          channel,
+          at: new Date().toLocaleString()
+        });
+      }
+
+      persist();
+      drawGallery();
+      drawAccount();
+
+      const buyerLabel = user ? `${user.name} (${user.contact})` : "Visitor";
+      const priceLabel = art.price ? ` - ${art.price}` : "";
+      const message = `Hello willerArt.com, I want to contact you about "${art.title}"${priceLabel}. (${buyerLabel})`;
+
+      if (channel === "WhatsApp") {
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+      } else {
+        const subject = encodeURIComponent(`willerArt.com — ${art.title}`);
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${encodeURIComponent(message)}`;
+      }
+    }
+
+    function inspectAndZoom(id) {
+      const art = items.find((x) => x.id === id);
+      if (!art || !art.img) return;
+      art.views = (art.views || 0) + 1;
+      persist();
+      drawGallery();
+
+      zoomLevel = 1;
+      document.getElementById("zoom-title").textContent = art.title;
+      document.getElementById("zoom-stats").textContent =
+        `${t("viewsLabel")}: ${art.views} • ${t("buyersLabel")}: ${art.buyersCount || 0}`;
+      const imgEl = document.getElementById("zoom-img");
+      imgEl.src = art.img;
+      imgEl.style.transform = "scale(1)";
+
+      const dlLink = document.getElementById("zoom-download-link");
+      dlLink.href = art.img;
+      dlLink.setAttribute("download", `${art.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.jpg`);
+
+      openModal("zoom-modal");
+    }
+
+    function adjustZoom(delta) {
+      zoomLevel = Math.min(3, Math.max(0.5, Number((zoomLevel + delta).toFixed(2))));
+      document.getElementById("zoom-img").style.transform = `scale(${zoomLevel})`;
+    }
+
+    function resetZoom() {
+      zoomLevel = 1;
+      document.getElementById("zoom-img").style.transform = "scale(1)";
+    }
+
+    function hasUserContacted(artId) {
+      if (!user) return false;
+      return savedContacts.some((o) => o.buyer === user.contact && o.artId === artId);
+    }
+
+    function openReviewModal(id) {
+      if (!user || !hasUserContacted(id)) {
+        alert("Create an account and contact via WhatsApp or Email on this item first to leave a review.");
+        return;
+      }
+      const art = items.find((x) => x.id === id);
+      if (!art) return;
+      reviewTargetId = id;
+      document.getElementById("review-art-name").textContent = art.title;
+      document.getElementById("rev-text").value = "";
+      document.getElementById("rev-err").textContent = "";
+      openModal("review-modal");
+    }
+
+    function submitReview() {
+      if (!user || !reviewTargetId || !hasUserContacted(reviewTargetId)) return;
+      const art = items.find((x) => x.id === reviewTargetId);
+      const rating = document.getElementById("rev-rating").value;
+      const comment = document.getElementById("rev-text").value.trim();
+      const err = document.getElementById("rev-err");
+
+      if (!comment) {
+        err.textContent = "Please write a short review.";
+        return;
+      }
+
+      if (!Array.isArray(art.reviews)) art.reviews = [];
+      art.reviews.unshift({
+        author: user.name,
+        rating,
+        comment,
+        date: new Date().toLocaleDateString()
+      });
+
+      persist();
+      closeModal("review-modal");
+      reviewTargetId = null;
+      drawGallery();
+    }
+
+    function openAdmin() {
+      const pin = prompt("Admin PIN:");
+      if (pin === ADMIN_PIN) {
+        document.getElementById("admin-panel").classList.remove("hidden");
+        drawAdmin();
+      } else if (pin !== null) {
+        alert("Invalid PIN.");
+      }
+    }
+
+    function addNewItem() {
+      const title = document.getElementById("art-title").value.trim();
+      const price = document.getElementById("art-price").value.trim();
+      const desc = document.getElementById("art-desc").value.trim();
+      const fileInput = document.getElementById("art-file");
+
+      if (!title) {
+        alert("Enter item name.");
+        return;
+      }
+
+      const saveItem = (imgSrc) => {
+        items.unshift({
+          id: "w-" + Date.now(),
+          title,
+          price,
+          status: "Available",
+          desc,
+          img: imgSrc,
+          views: 0,
+          buyersCount: 0,
+          reviews: []
+        });
+        persist();
+        document.getElementById("art-title").value = "";
+        document.getElementById("art-price").value = "";
+        document.getElementById("art-desc").value = "";
+        fileInput.value = "";
+        drawGallery();
+        drawAdmin();
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => saveItem(e.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        saveItem("");
+      }
+    }
+
+    function toggleSold(id) {
+      const target = items.find((x) => x.id === id);
+      if (!target) return;
+      target.status = target.status === "Available" ? "Sold" : "Available";
+      persist();
+      drawGallery();
+      drawAdmin();
+    }
+
+    function removeArt(id) {
+      items = items.filter((x) => x.id !== id);
+      persist();
+      drawGallery();
+      drawAdmin();
+    }
+
+    function clearAllItems() {
+      items = [];
+      persist();
+      drawGallery();
+      drawAdmin();
+    }
+
+    function drawAccount() {
+      const pill = document.getElementById("user-pill");
+      const authBtn = document.getElementById("auth-btn");
+      const outBtn = document.getElementById("logout-btn");
+      const panel = document.getElementById("orders-panel");
+      const info = document.getElementById("orders-user-info");
+      const list = document.getElementById("orders-list");
+
+      if (user) {
+        pill.textContent = user.name;
+        authBtn.classList.add("hidden");
+        outBtn.classList.remove("hidden");
+        panel.classList.remove("hidden");
+        info.textContent = `${user.name} • ${user.contact}`;
+
+        const mine = savedContacts.filter((o) => o.buyer === user.contact);
+        list.innerHTML = mine.length
+          ? mine.map((o) => `
+              <div class="row-item">
+                <div><strong>${o.title}</strong> ${o.price ? `(${o.price})` : ""}<br/><span class="card-desc">${o.channel} • ${o.at}</span></div>
+                <button type="button" class="btn-primary btn-sm" onclick="openReviewModal('${o.artId}')">${t("leaveReview")}</button>
+              </div>
+            `).join("")
+          : `<p class="card-desc">0</p>`;
+      } else {
+        pill.textContent = "Guest";
+        authBtn.classList.remove("hidden");
+        outBtn.classList.add("hidden");
+        panel.classList.add("hidden");
+      }
+    }
+
+    function drawGallery() {
+      document.getElementById("count-pill").textContent = `${items.length}`;
+      const galleryEl = document.getElementById("gallery");
+
+      if (items.length === 0) {
+        galleryEl.innerHTML = `<p class="card-desc">${t("emptyGallery")}</p>`;
+        return;
+      }
+
+      galleryEl.innerHTML = items.map((art) => {
+        const isSold = art.status === "Sold";
+        const canReview = hasUserContacted(art.id);
+        const revList = Array.isArray(art.reviews) ? art.reviews : [];
+        const downloadName = `${art.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.jpg`;
+
+        return `
+          <article class="card">
+            ${art.img ? `<div class="img-wrap" onclick="inspectAndZoom('${art.id}')"><img src="${art.img}" alt="${art.title}" /></div>` : ""}
+            <div class="card-body">
+              <span class="badge ${isSold ? "sold" : "avail"}">${art.status}</span>
+              <h3 class="card-title">${art.title}</h3>
+              ${art.desc ? `<p class="card-desc">${art.desc}</p>` : ""}
+              ${art.price ? `<p class="card-price">${art.price}</p>` : `<p class="card-price" style="margin-top:auto;"></p>`}
+
+              <div class="stats-row">
+                <span>${t("viewsLabel")}: <strong>${art.views || 0}</strong></span>
+                <span>${t("buyersLabel")}: <strong>${art.buyersCount || 0}</strong></span>
+              </div>
+
+              <div class="action-grid">
+                <button type="button" class="btn-wa btn-sm" onclick="recordContact('${art.id}', 'WhatsApp')" ${isSold ? "disabled" : ""}>${t("contactWhatsApp")}</button>
+                <button type="button" class="btn-email btn-sm" onclick="recordContact('${art.id}', 'Email')" ${isSold ? "disabled" : ""}>${t("contactEmail")}</button>
+              </div>
+
+              ${art.img ? `
+                <div class="action-grid">
+                  <button type="button" class="btn-secondary btn-sm" onclick="inspectAndZoom('${art.id}')">${t("zoomDownload")}</button>
+                  <a class="btn-secondary btn-sm" href="${art.img}" download="${downloadName}">Download</a>
+                </div>
+              ` : ""}
+
+              <div class="reviews-box">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+                  <strong>Reviews (${revList.length})</strong>
+                  ${canReview ? `<button type="button" class="btn-secondary btn-sm" onclick="openReviewModal('${art.id}')">${t("leaveReview")}</button>` : ""}
+                </div>
+                ${revList.map((r) => `
+                  <div class="review-entry">
+                    <strong>${r.author}</strong> • ★ ${r.rating}/5 (${r.date})<br/>
+                    <span>${r.comment}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function drawAdmin() {
+      document.getElementById("admin-list").innerHTML = items.map((art) => `
+        <div class="row-item">
+          <span><strong>${art.title}</strong> ${art.price ? `(${art.price})` : ""} • ${art.status}</span>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn-secondary btn-sm" onclick="toggleSold('${art.id}')">Sold/Available</button>
+            <button type="button" class="btn-secondary btn-sm" onclick="removeArt('${art.id}')">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    applyLabels();
+    drawAccount();
+    drawGallery();
+  </script>
+</body>
+</html>
