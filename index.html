@@ -181,6 +181,14 @@
       background: #242429;
     }
 
+    .img-missing-note {
+      font-size: 0.78rem;
+      color: var(--danger);
+      background: rgba(239, 68, 68, 0.1);
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
     .artwork-body {
       padding: 18px;
       display: flex;
@@ -451,7 +459,7 @@
   <script>
     const WHATSAPP_NUMBER = "50900000000";
     const ADMIN_PIN = "2026";
-    const GALLERY_VERSION = "v3";
+    const GALLERY_VERSION = "v4";
 
     const BIO_TEXT = `Willer Fils-Aime is a Haitian-American artist, painter, songwriter, author, and designer with over 50 years of creative experience. Since 1975, he has produced artwork, music, and cultural projects that celebrate Haitian heritage, faith, history, and community.
 
@@ -468,7 +476,7 @@ Today, Willer continues to inspire audiences through art, music, design, and com
         description: "A warm, vibrant scene of community life, friendship, and everyday joy beneath swaying palms and flamboyant blossoms.",
         price: "$380",
         status: "Available",
-        image: "images/IMG-20261206-WA0040.jpg"
+        image: "images/IMG-20261206-WA0040_2.jpg"
       },
       {
         id: "art-2",
@@ -476,7 +484,7 @@ Today, Willer continues to inspire audiences through art, music, design, and com
         description: "Sunlit cottages, blooming trees, and free-roaming poultry set against lush hills in a peaceful rural Haitian morning.",
         price: "$360",
         status: "Available",
-        image: "images/IMG-20261206-WA0041.jpg"
+        image: "images/IMG-20261206-WA0041_2.jpg"
       },
       {
         id: "art-3",
@@ -484,7 +492,7 @@ Today, Willer continues to inspire audiences through art, music, design, and com
         description: "An expressive, bold figurative composition set along a winding garden path framed by tropical foliage and flowing water.",
         price: "$420",
         status: "Available",
-        image: "images/IMG-20261206-WA0036.jpg"
+        image: "images/IMG-20261206-WA0036_2.jpg"
       },
       {
         id: "art-4",
@@ -492,7 +500,7 @@ Today, Willer continues to inspire audiences through art, music, design, and com
         description: "Rich warm tones contrast with a striking sky-blue cap in an expressive portrait capturing poise, depth, and character.",
         price: "$320",
         status: "Available",
-        image: "images/IMG-20261206-WA0032.jpg"
+        image: "images/IMG-20261206-WA0032_2.jpg"
       },
       {
         id: "art-5",
@@ -500,7 +508,7 @@ Today, Willer continues to inspire audiences through art, music, design, and com
         description: "A lush waterfall scene blending folklore, music, and tropical nature where river spirits and village life meet.",
         price: "$490",
         status: "Available",
-        image: "images/IMG-20261206-WA0039.jpg"
+        image: "images/IMG-20261206-WA0039_2.jpg"
       },
       {
         id: "art-6",
@@ -508,7 +516,7 @@ Today, Willer continues to inspire audiences through art, music, design, and com
         description: "Detailed plumage in deep greens, golds, and crimson highlights a regal rooster standing beside clear moving water.",
         price: "$340",
         status: "Available",
-        image: "images/IMG-20261206-WA0035.jpg"
+        image: "images/IMG-20261206-WA0035_2.jpg"
       },
       {
         id: "art-7",
@@ -516,7 +524,7 @@ Today, Willer continues to inspire audiences through art, music, design, and com
         description: "A heartfelt portrait celebrating identity, faith, and calm strength framed by soft sunlit leaves and sky.",
         price: "$350",
         status: "Available",
-        image: "images/IMG-20261206-WA0031.jpg"
+        image: "images/IMG-20261206-WA0031_2.jpg"
       },
       {
         id: "art-8",
@@ -524,7 +532,7 @@ Today, Willer continues to inspire audiences through art, music, design, and com
         description: "A romantic countryside scene featuring a bride on a white horse crossing a clear river beneath distant mountains and clouds.",
         price: "$460",
         status: "Available",
-        image: "images/IMG-20261206-WA0034.jpg"
+        image: "images/IMG-20261206-WA0034_2.jpg"
       },
       {
         id: "art-9",
@@ -532,7 +540,7 @@ Today, Willer continues to inspire audiences through art, music, design, and com
         description: "A sweeping mountain landscape crowned by a rainbow, linking valley travelers, lush trees, and distant peaks.",
         price: "$440",
         status: "Available",
-        image: "images/IMG-20261206-WA0038.jpg"
+        image: "images/IMG-20261206-WA0038_2.jpg"
       }
     ];
 
@@ -686,7 +694,7 @@ Today, Willer continues to inspire audiences through art, music, design, and com
       const price = document.getElementById("new-price").value.trim() || "Contact for Price";
       const image =
         document.getElementById("new-image").value.trim() ||
-        "images/IMG-20261206-WA0040.jpg";
+        "images/IMG-20261206-WA0040_2.jpg";
       const description =
         document.getElementById("new-desc").value.trim() ||
         "Original painting by Willer Fils-Aimé.";
@@ -780,6 +788,14 @@ Today, Willer continues to inspire audiences through art, music, design, and com
         .join("");
     }
 
+    function handleImageError(imgEl, expectedPath) {
+      imgEl.style.display = "none";
+      const note = document.createElement("div");
+      note.className = "img-missing-note";
+      note.textContent = `Upload "${expectedPath}" to GitHub repository`;
+      imgEl.parentNode.insertBefore(note, imgEl.nextSibling);
+    }
+
     function renderGallery() {
       const galleryEl = document.getElementById("gallery");
       document.getElementById("art-count").textContent = `${artworks.length} Artworks`;
@@ -789,7 +805,7 @@ Today, Willer continues to inspire audiences through art, music, design, and com
           const isSold = art.status === "Sold";
           return `
             <article class="artwork-card">
-              <img src="${art.image}" alt="${art.title}" />
+              <img src="${art.image}" alt="${art.title}" onerror="handleImageError(this, '${art.image}')" />
               <div class="artwork-body">
                 <span class="status-badge ${isSold ? "status-sold" : "status-available"}">${art.status}</span>
                 <h3 class="artwork-title">${art.title}</h3>
