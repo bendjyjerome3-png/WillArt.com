@@ -69,10 +69,11 @@
       gap: 6px;
     }
 
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button:disabled, .btn-link.disabled { opacity: 0.45; pointer-events: none; cursor: not-allowed; }
     .btn-primary { background: var(--accent); color: var(--accent-dark); }
     .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
     .btn-wa { background: #16a34a; color: #ffffff; }
+    .btn-email { background: #2563eb; color: #ffffff; }
     .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
 
     header {
@@ -154,7 +155,7 @@
     .sold { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.35); }
 
     .card-title { font-size: 1.08rem; font-weight: 700; margin-bottom: 6px; }
-    .card-desc { font-size: 0.86rem; color: var(--muted); margin-bottom: 10px; }
+    .card-desc { font-size: 0.86rem; color: var(--muted); margin-bottom: 12px; }
 
     .stats-row {
       display: flex;
@@ -165,10 +166,9 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 6px 10px;
+      margin-top: auto;
       margin-bottom: 12px;
     }
-
-    .card-price { font-size: 1.15rem; font-weight: 800; color: var(--accent); margin-top: auto; margin-bottom: 12px; }
 
     .action-grid {
       display: grid;
@@ -176,8 +176,6 @@
       gap: 8px;
       margin-bottom: 8px;
     }
-
-    .wa-full { width: 100%; margin-bottom: 8px; }
 
     .reviews-box {
       margin-top: 10px;
@@ -317,7 +315,6 @@
       <span class="pill" id="user-pill">Guest</span>
       <button type="button" class="btn-secondary btn-sm" id="auth-btn" onclick="openModal('auth-modal')"><span id="t-create-acct">Create Account</span></button>
       <button type="button" class="btn-secondary btn-sm hidden" id="logout-btn" onclick="logout()"><span id="t-sign-out">Sign Out</span></button>
-      <button type="button" class="btn-secondary btn-sm" onclick="openCartModal()"><span id="t-cart">Cart</span> (<span id="cart-count">0</span>)</button>
       <button type="button" class="btn-primary btn-sm" onclick="openAdmin()"><span id="t-admin">Admin (2026)</span></button>
     </div>
   </nav>
@@ -338,7 +335,7 @@
     <section class="gallery" id="gallery"></section>
 
     <section class="panel hidden" id="orders-panel">
-      <h3 id="t-orders-heading">My Orders &amp; Reviews</h3>
+      <h3 id="t-orders-heading">My Inquiries &amp; Reviews</h3>
       <p class="card-desc" id="orders-user-info" style="margin-bottom: 6px;"></p>
       <div id="orders-list"></div>
     </section>
@@ -357,7 +354,6 @@
 
       <div class="grid-form">
         <input type="text" id="art-title" placeholder="Artwork title" />
-        <input type="text" id="art-price" placeholder="Price (e.g. $380)" />
         <input type="file" id="art-file" accept="image/*" />
         <input type="text" id="art-desc" placeholder="Artwork description" />
       </div>
@@ -404,50 +400,6 @@
     </div>
   </div>
 
-  <!-- Cart Modal -->
-  <div class="modal-bg" id="cart-modal">
-    <div class="modal">
-      <div class="modal-head">
-        <h3><span id="t-cart">Cart</span> (<span id="cart-modal-count">0</span>)</h3>
-        <div style="display: flex; gap: 6px;">
-          <button type="button" class="btn-secondary btn-sm" onclick="stepBack()">← <span class="t-back-lbl">Back</span></button>
-          <button type="button" class="btn-secondary btn-sm" onclick="closeModal('cart-modal')">✕</button>
-        </div>
-      </div>
-      <div id="cart-items-list"></div>
-      <div style="margin-top: 14px; display: flex; gap: 8px;">
-        <button type="button" class="btn-primary" style="flex: 1;" onclick="checkoutCart()"><span id="t-checkout-cart">Checkout Cart</span></button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Checkout Modal -->
-  <div class="modal-bg" id="buy-modal">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 id="t-buy-now">Buy Now</h3>
-        <div style="display: flex; gap: 6px;">
-          <button type="button" class="btn-secondary btn-sm" onclick="stepBack()">← <span class="t-back-lbl">Back</span></button>
-          <button type="button" class="btn-secondary btn-sm" onclick="closeModal('buy-modal')">✕</button>
-        </div>
-      </div>
-      <p class="card-desc" id="buy-summary" style="margin-bottom: 12px;"></p>
-      <div class="field">
-        <label for="pay-method">Payment Method</label>
-        <select id="pay-method">
-          <option value="Card / Virtual Visa">Card / Virtual Visa</option>
-          <option value="Bank / Money Transfer">Bank / Money Transfer</option>
-          <option value="WhatsApp Direct Payment">WhatsApp Direct Payment</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="pay-note">Delivery Details</label>
-        <textarea id="pay-note" rows="2" placeholder="City, address, or note"></textarea>
-      </div>
-      <button type="button" class="btn-primary" style="width: 100%;" onclick="placeOrder()"><span id="t-confirm-order">Confirm Order</span></button>
-    </div>
-  </div>
-
   <!-- Zoom & Download Modal -->
   <div class="modal-bg" id="zoom-modal">
     <div class="modal zoom-modal">
@@ -471,7 +423,7 @@
     </div>
   </div>
 
-  <!-- Review Modal (Only for buyers who purchased) -->
+  <!-- Review Modal -->
   <div class="modal-bg" id="review-modal">
     <div class="modal">
       <div class="modal-head">
@@ -494,670 +446,7 @@
       </div>
       <div class="field">
         <label for="rev-text">Your Review</label>
-        <textarea id="rev-text" rows="3" placeholder="Share your experience after buying this artwork..."></textarea>
+        <textarea id="rev-text" rows="3" placeholder="Share your experience with this artwork..."></textarea>
       </div>
       <p class="error-msg" id="rev-err"></p>
-      <button type="button" class="btn-primary" style="width: 100%;" onclick="submitReview()"><span id="t-post-review">Post Review</span></button>
-    </div>
-  </div>
-
-  <script>
-    const ADMIN_PIN = "2026";
-    const WHATSAPP_NUMBER = "50943387405";
-    const VERSION_KEY = "willart_full_v2";
-
-    const I18N = {
-      en: {
-        back: "Back",
-        createAcct: "Create Account",
-        signOut: "Sign Out",
-        cart: "Cart",
-        admin: "Admin (2026)",
-        galleryHeading: "Artworks Gallery",
-        ordersHeading: "My Orders & Reviews",
-        adminHeading: "Admin Gallery Manager (PIN 2026 Only)",
-        adminSub: "Only Admin can add, toggle status, or delete artworks.",
-        close: "Close",
-        addArt: "Add Artwork",
-        addToCart: "Add to Cart",
-        buyNow: "Buy Now",
-        whatsapp: "WhatsApp Direct",
-        zoomDownload: "Zoom & Download",
-        viewsLabel: "Views",
-        buyersLabel: "Buyers",
-        leaveReview: "Leave Review",
-        postReview: "Post Review",
-        checkoutCart: "Checkout Cart",
-        confirmOrder: "Confirm Order",
-        saveAcct: "Save Account & Continue"
-      },
-      ht: {
-        back: "Retounen",
-        createAcct: "Kreye Kont",
-        signOut: "Dekonekte",
-        cart: "Panye",
-        admin: "Admin (2026)",
-        galleryHeading: "Galeri Tablo",
-        ordersHeading: "Kòmand Mwen & Avi Mwen",
-        adminHeading: "Jesyon Galeri Admin (PIN 2026 Sèlman)",
-        adminSub: "Sèl Admin nan ki ka ajoute, chanje estati, oswa efase tablo.",
-        close: "Fèmen",
-        addArt: "Ajoute Tablo",
-        addToCart: "Mete nan Panye",
-        buyNow: "Achte Kounye a",
-        whatsapp: "WhatsApp Dirèk",
-        zoomDownload: "Zoom & Telechaje",
-        viewsLabel: "Vizit",
-        buyersLabel: "Achtè",
-        leaveReview: "Bay Avi",
-        postReview: "Pibliye Avi",
-        checkoutCart: "Peye Panye a",
-        confirmOrder: "Konfime Kòmand",
-        saveAcct: "Sove Kont & Kontinye"
-      },
-      fr: {
-        back: "Retour",
-        createAcct: "Créer un compte",
-        signOut: "Déconnexion",
-        cart: "Panier",
-        admin: "Admin (2026)",
-        galleryHeading: "Galerie d'œuvres",
-        ordersHeading: "Mes commandes & avis",
-        adminHeading: "Gestionnaire Admin (PIN 2026 uniquement)",
-        adminSub: "Seul l'administrateur peut ajouter, modifier ou supprimer des œuvres.",
-        close: "Fermer",
-        addArt: "Ajouter l'œuvre",
-        addToCart: "Ajouter au panier",
-        buyNow: "Acheter maintenant",
-        whatsapp: "WhatsApp direct",
-        zoomDownload: "Zoom & Télécharger",
-        viewsLabel: "Vues",
-        buyersLabel: "Acheteurs",
-        leaveReview: "Laisser un avis",
-        postReview: "Publier l'avis",
-        checkoutCart: "Valider le panier",
-        confirmOrder: "Confirmer la commande",
-        saveAcct: "Créer le compte & Continuer"
-      },
-      es: {
-        back: "Volver",
-        createAcct: "Crear cuenta",
-        signOut: "Cerrar sesión",
-        cart: "Carrito",
-        admin: "Admin (2026)",
-        galleryHeading: "Galería de obras",
-        ordersHeading: "Mis pedidos y reseñas",
-        adminHeading: "Gestor Admin (Solo PIN 2026)",
-        adminSub: "Solo el administrador puede agregar, cambiar estado o eliminar obras.",
-        close: "Cerrar",
-        addArt: "Agregar obra",
-        addToCart: "Añadir al carrito",
-        buyNow: "Comprar ahora",
-        whatsapp: "WhatsApp directo",
-        zoomDownload: "Zoom y Descargar",
-        viewsLabel: "Vistas",
-        buyersLabel: "Compradores",
-        leaveReview: "Dejar reseña",
-        postReview: "Publicar reseña",
-        checkoutCart: "Pagar carrito",
-        confirmOrder: "Confirmar pedido",
-        saveAcct: "Crear cuenta y continuar"
-      },
-      pt: {
-        back: "Voltar",
-        createAcct: "Criar conta",
-        signOut: "Sair",
-        cart: "Carrinho",
-        admin: "Admin (2026)",
-        galleryHeading: "Galeria de obras",
-        ordersHeading: "Meus pedidos e avaliações",
-        adminHeading: "Painel Admin (Apenas PIN 2026)",
-        adminSub: "Apenas o administrador pode adicionar, alterar status ou excluir obras.",
-        close: "Fechar",
-        addArt: "Adicionar obra",
-        addToCart: "Adicionar ao carrinho",
-        buyNow: "Comprar agora",
-        whatsapp: "WhatsApp direto",
-        zoomDownload: "Zoom e Baixar",
-        viewsLabel: "Visitas",
-        buyersLabel: "Compradores",
-        leaveReview: "Avaliar",
-        postReview: "Publicar avaliação",
-        checkoutCart: "Finalizar carrinho",
-        confirmOrder: "Confirmar pedido",
-        saveAcct: "Criar conta e continuar"
-      }
-    };
-
-    const BIO = `Willer Fils-Aime is a Haitian-American artist, painter, songwriter, author, and designer with over 50 years of creative experience. Since 1975, he has produced artwork, music, and cultural projects that celebrate Haitian heritage, faith, history, and community.
-
-In 1978, he won First Prize in a national art exhibition organized by Le Nouvelliste, Haiti's leading newspaper. His artistic career has continued to flourish through painting, songwriting, monument design, and cultural preservation. He is the author of his first art book, Brushstrokes of Survival, which reflects his lifelong journey of creativity and resilience.
-
-Born in Ferrier in 1959, Haiti, and educated at Collège Adventiste du Cap-Haïtien, Willer later earned a Bachelor's Degree in Healthcare Administration from Brown Mackie College of Miramar on May 3, 2017. His public artwork includes the design of the Haitian Savannah Monument in Franklin Square, Georgia. His paintings have been collected and exhibited internationally, including works such as Haitian Street Scene (1978).
-
-Today, Willer continues to inspire audiences through art, music, design, and community engagement, sharing a legacy of creativity, cultural pride, and artistic excellence.`;
-
-    const STARTER_ARTWORKS = [
-      { id: "w1", title: "Lakou Gathering Under the Palms", price: "$380", status: "Available", desc: "Vibrant community scene under palms and flamboyant trees.", img: "images/IMG-20261206-WA0040_2.jpg", views: 0, buyersCount: 0, reviews: [] },
-      { id: "w2", title: "Morning Courtyard & Mountain Breeze", price: "$360", status: "Available", desc: "Rural courtyard, cottages, and poultry before lush hills.", img: "images/IMG-20261206-WA0041_2.jpg", views: 0, buyersCount: 0, reviews: [] },
-      { id: "w3", title: "Garden Promenade", price: "$420", status: "Available", desc: "Expressive figures along a garden path near water.", img: "images/IMG-20261206-WA0036_2.jpg", views: 0, buyersCount: 0, reviews: [] },
-      { id: "w4", title: "Sky-Blue Cap Portrait", price: "$320", status: "Available", desc: "Warm tones paired with a bold sky-blue cap portrait.", img: "images/IMG-20261206-WA0032_2.jpg", views: 0, buyersCount: 0, reviews: [] },
-      { id: "w5", title: "Cascade of Mermaids & River Song", price: "$490", status: "Available", desc: "Waterfall and river scene inspired by folklore and nature.", img: "images/IMG-20261206-WA0039_2.jpg", views: 0, buyersCount: 0, reviews: [] },
-      { id: "w6", title: "Proud Rooster by the Stream", price: "$340", status: "Available", desc: "Detailed rooster beside a clear flowing stream.", img: "images/IMG-20261206-WA0035_2.jpg", views: 0, buyersCount: 0, reviews: [] },
-      { id: "w7", title: "Braided Soul Portrait", price: "$350", status: "Available", desc: "Expressive portrait set against soft trees and sky.", img: "images/IMG-20261206-WA0031_2.jpg", views: 0, buyersCount: 0, reviews: [] },
-      { id: "w8", title: "River Crossing & White Horse", price: "$460", status: "Available", desc: "Crossing the river on a white horse beneath clouds and hills.", img: "images/IMG-20261206-WA0034_2.jpg", views: 0, buyersCount: 0, reviews: [] },
-      { id: "w9", title: "Rainbow Over the Valley Road", price: "$440", status: "Available", desc: "Mountain valley, travelers, and a rainbow in the sky.", img: "images/IMG-20261206-WA0038_2.jpg", views: 0, buyersCount: 0, reviews: [] }
-    ];
-
-    if (localStorage.getItem("willart_ver") !== VERSION_KEY) {
-      localStorage.removeItem("willart_items");
-      localStorage.setItem("willart_ver", VERSION_KEY);
-    }
-
-    let currentLang = localStorage.getItem("willart_lang") || "en";
-    let items = JSON.parse(localStorage.getItem("willart_items")) || STARTER_ARTWORKS;
-    let user = JSON.parse(localStorage.getItem("willart_acct")) || null;
-    let savedOrders = JSON.parse(localStorage.getItem("willart_ords")) || [];
-    let cart = JSON.parse(localStorage.getItem("willart_cart")) || [];
-    let modalStack = [];
-    let checkoutQueue = [];
-    let reviewTargetId = null;
-    let zoomLevel = 1;
-
-    document.getElementById("bio-box").textContent = BIO;
-    document.getElementById("yr").textContent = new Date().getFullYear();
-    document.getElementById("lang-select").value = currentLang;
-
-    function t(key) {
-      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
-    }
-
-    function changeLanguage(lang) {
-      currentLang = lang;
-      localStorage.setItem("willart_lang", lang);
-      applyLabels();
-      drawGallery();
-      drawAccount();
-      drawAdmin();
-    }
-
-    function applyLabels() {
-      document.getElementById("t-back").textContent = t("back");
-      document.querySelectorAll(".t-back-lbl").forEach((el) => (el.textContent = t("back")));
-      document.getElementById("t-create-acct").textContent = t("createAcct");
-      document.getElementById("t-sign-out").textContent = t("signOut");
-      document.getElementById("t-cart").textContent = t("cart");
-      document.getElementById("t-admin").textContent = t("admin");
-      document.getElementById("t-gallery-heading").textContent = t("galleryHeading");
-      document.getElementById("t-orders-heading").textContent = t("ordersHeading");
-      document.getElementById("t-admin-heading").textContent = t("adminHeading");
-      document.getElementById("t-admin-sub").textContent = t("adminSub");
-      document.getElementById("t-close").textContent = t("close");
-      document.getElementById("t-add-art").textContent = t("addArt");
-      document.getElementById("t-acct-modal-title").textContent = t("createAcct");
-      document.getElementById("t-save-acct").textContent = t("saveAcct");
-      document.getElementById("t-checkout-cart").textContent = t("checkoutCart");
-      document.getElementById("t-buy-now").textContent = t("buyNow");
-      document.getElementById("t-confirm-order").textContent = t("confirmOrder");
-      document.getElementById("t-leave-review").textContent = t("leaveReview");
-      document.getElementById("t-post-review").textContent = t("postReview");
-    }
-
-    function persist() {
-      try {
-        localStorage.setItem("willart_items", JSON.stringify(items));
-        localStorage.setItem("willart_ords", JSON.stringify(savedOrders));
-        localStorage.setItem("willart_cart", JSON.stringify(cart));
-        if (user) localStorage.setItem("willart_acct", JSON.stringify(user));
-        else localStorage.removeItem("willart_acct");
-      } catch (e) {
-        alert("Storage full for large photos. Try a smaller image file.");
-      }
-    }
-
-    function openModal(id) {
-      if (modalStack[modalStack.length - 1] !== id) {
-        modalStack.push(id);
-      }
-      document.getElementById(id).classList.add("open");
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-      modalStack = modalStack.filter((m) => m !== id);
-    }
-
-    function stepBack() {
-      const topModal = modalStack.pop();
-      if (topModal) {
-        document.getElementById(topModal).classList.remove("open");
-        const prevModal = modalStack[modalStack.length - 1];
-        if (prevModal) {
-          document.getElementById(prevModal).classList.add("open");
-        }
-        return;
-      }
-      if (!document.getElementById("admin-panel").classList.contains("hidden")) {
-        closeAdminPanel();
-        return;
-      }
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function closeAdminPanel() {
-      document.getElementById("admin-panel").classList.add("hidden");
-    }
-
-    function createAccount() {
-      const name = document.getElementById("u-name").value.trim();
-      const contact = document.getElementById("u-contact").value.trim();
-      const p1 = document.getElementById("u-pass1").value;
-      const p2 = document.getElementById("u-pass2").value;
-      const err = document.getElementById("auth-err");
-
-      if (!name || !contact || !p1 || !p2) {
-        err.textContent = "Complete all fields and type your password twice.";
-        return;
-      }
-      if (p1 !== p2) {
-        err.textContent = "The two passwords do not match.";
-        return;
-      }
-
-      err.textContent = "";
-      user = { name, contact };
-      persist();
-      closeModal("auth-modal");
-      drawAccount();
-      drawGallery();
-      if (checkoutQueue.length > 0) {
-        openCheckoutModal();
-      }
-    }
-
-    function logout() {
-      user = null;
-      checkoutQueue = [];
-      persist();
-      drawAccount();
-      drawGallery();
-    }
-
-    function addToCart(id) {
-      const found = items.find((x) => x.id === id);
-      if (!found || found.status === "Sold") return;
-      if (!cart.includes(id)) {
-        cart.push(id);
-        persist();
-      }
-      drawCartBadge();
-      alert(`${found.title} -> ${t("cart")}`);
-    }
-
-    function removeFromCart(id) {
-      cart = cart.filter((x) => x !== id);
-      persist();
-      drawCartBadge();
-      drawCartModal();
-    }
-
-    function openCartModal() {
-      drawCartModal();
-      openModal("cart-modal");
-    }
-
-    function drawCartBadge() {
-      document.getElementById("cart-count").textContent = cart.length;
-      document.getElementById("cart-modal-count").textContent = cart.length;
-    }
-
-    function drawCartModal() {
-      const box = document.getElementById("cart-items-list");
-      const cartArts = items.filter((a) => cart.includes(a.id));
-      if (cartArts.length === 0) {
-        box.innerHTML = `<p class="card-desc">Empty</p>`;
-        return;
-      }
-      box.innerHTML = cartArts.map((a) => `
-        <div class="row-item">
-          <span><strong>${a.title}</strong> — ${a.price}</span>
-          <button type="button" class="btn-secondary btn-sm" onclick="removeFromCart('${a.id}')">✕</button>
-        </div>
-      `).join("");
-    }
-
-    function checkoutCart() {
-      const cartArts = items.filter((a) => cart.includes(a.id) && a.status !== "Sold");
-      if (cartArts.length === 0) return;
-      checkoutQueue = [...cartArts];
-      closeModal("cart-modal");
-      if (!user) {
-        openModal("auth-modal");
-        return;
-      }
-      openCheckoutModal();
-    }
-
-    function buyNow(id) {
-      const found = items.find((x) => x.id === id);
-      if (!found || found.status === "Sold") return;
-      checkoutQueue = [found];
-      if (!user) {
-        openModal("auth-modal");
-        return;
-      }
-      openCheckoutModal();
-    }
-
-    function openCheckoutModal() {
-      const totalLabel = checkoutQueue.map((a) => `${a.title} (${a.price})`).join(", ");
-      document.getElementById("buy-summary").textContent = totalLabel;
-      openModal("buy-modal");
-    }
-
-    function placeOrder() {
-      if (!user || checkoutQueue.length === 0) return;
-      const method = document.getElementById("pay-method").value;
-      const note = document.getElementById("pay-note").value.trim();
-
-      checkoutQueue.forEach((art) => {
-        art.buyersCount = (art.buyersCount || 0) + 1;
-        const ord = {
-          code: "WA-" + Math.floor(10000 + Math.random() * 90000),
-          artId: art.id,
-          buyer: user.contact,
-          buyerName: user.name,
-          title: art.title,
-          price: art.price,
-          method,
-          note,
-          at: new Date().toLocaleString()
-        };
-        savedOrders.unshift(ord);
-        cart = cart.filter((cid) => cid !== art.id);
-      });
-
-      const firstArt = checkoutQueue[0];
-      checkoutQueue = [];
-      persist();
-      closeModal("buy-modal");
-      drawCartBadge();
-      drawGallery();
-      drawAccount();
-
-      const waMsg = encodeURIComponent(
-        `willerArt.com Order: ${user.name} (${user.contact}) - "${firstArt.title}" (${firstArt.price}) via ${method}.${note ? " Note: " + note : ""}`
-      );
-      if (confirm(`Order saved! WhatsApp?`)) {
-        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${waMsg}`, "_blank", "noopener");
-      }
-    }
-
-    function getWhatsAppLink(art) {
-      const text = encodeURIComponent(
-        `Hello willerArt.com, I would like info/order for "${art.title}" (${art.price}).`
-      );
-      return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
-    }
-
-    function inspectAndZoom(id) {
-      const art = items.find((x) => x.id === id);
-      if (!art) return;
-      art.views = (art.views || 0) + 1;
-      persist();
-      drawGallery();
-
-      zoomLevel = 1;
-      document.getElementById("zoom-title").textContent = art.title;
-      document.getElementById("zoom-stats").textContent =
-        `${t("viewsLabel")}: ${art.views} • ${t("buyersLabel")}: ${art.buyersCount || 0}`;
-      const imgEl = document.getElementById("zoom-img");
-      imgEl.src = art.img;
-      imgEl.style.transform = "scale(1)";
-
-      const dlLink = document.getElementById("zoom-download-link");
-      dlLink.href = art.img;
-      dlLink.setAttribute("download", `${art.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.jpg`);
-
-      openModal("zoom-modal");
-    }
-
-    function adjustZoom(delta) {
-      zoomLevel = Math.min(3, Math.max(0.5, Number((zoomLevel + delta).toFixed(2))));
-      document.getElementById("zoom-img").style.transform = `scale(${zoomLevel})`;
-    }
-
-    function resetZoom() {
-      zoomLevel = 1;
-      document.getElementById("zoom-img").style.transform = "scale(1)";
-    }
-
-    function hasUserPurchased(artId) {
-      if (!user) return false;
-      return savedOrders.some((o) => o.buyer === user.contact && o.artId === artId);
-    }
-
-    function openReviewModal(id) {
-      if (!user || !hasUserPurchased(id)) {
-        alert("Only buyers who purchased this artwork can leave a review.");
-        return;
-      }
-      const art = items.find((x) => x.id === id);
-      if (!art) return;
-      reviewTargetId = id;
-      document.getElementById("review-art-name").textContent = `${art.title} (${art.price})`;
-      document.getElementById("rev-text").value = "";
-      document.getElementById("rev-err").textContent = "";
-      openModal("review-modal");
-    }
-
-    function submitReview() {
-      if (!user || !reviewTargetId || !hasUserPurchased(reviewTargetId)) return;
-      const art = items.find((x) => x.id === reviewTargetId);
-      const rating = document.getElementById("rev-rating").value;
-      const comment = document.getElementById("rev-text").value.trim();
-      const err = document.getElementById("rev-err");
-
-      if (!comment) {
-        err.textContent = "Please write a short review.";
-        return;
-      }
-
-      if (!Array.isArray(art.reviews)) art.reviews = [];
-      art.reviews.unshift({
-        author: user.name,
-        rating,
-        comment,
-        date: new Date().toLocaleDateString()
-      });
-
-      persist();
-      closeModal("review-modal");
-      reviewTargetId = null;
-      drawGallery();
-    }
-
-    function openAdmin() {
-      const pin = prompt("Admin PIN:");
-      if (pin === ADMIN_PIN) {
-        document.getElementById("admin-panel").classList.remove("hidden");
-        drawAdmin();
-      } else if (pin !== null) {
-        alert("Invalid PIN.");
-      }
-    }
-
-    function addNewArtwork() {
-      const title = document.getElementById("art-title").value.trim();
-      const price = document.getElementById("art-price").value.trim() || "Contact for Price";
-      const desc = document.getElementById("art-desc").value.trim() || "Original artwork by Willer Fils-Aimé.";
-      const fileInput = document.getElementById("art-file");
-
-      if (!title) {
-        alert("Enter artwork title.");
-        return;
-      }
-
-      const saveArt = (imgSrc) => {
-        items.unshift({
-          id: "w-" + Date.now(),
-          title,
-          price,
-          status: "Available",
-          desc,
-          img: imgSrc,
-          views: 0,
-          buyersCount: 0,
-          reviews: []
-        });
-        persist();
-        document.getElementById("art-title").value = "";
-        document.getElementById("art-price").value = "";
-        document.getElementById("art-desc").value = "";
-        fileInput.value = "";
-        drawGallery();
-        drawAdmin();
-      };
-
-      if (fileInput.files && fileInput.files[0]) {
-        const reader = new FileReader();
-        reader.onload = (e) => saveArt(e.target.result);
-        reader.readAsDataURL(fileInput.files[0]);
-      } else {
-        saveArt("images/IMG-20261206-WA0040_2.jpg");
-      }
-    }
-
-    function toggleSold(id) {
-      const target = items.find((x) => x.id === id);
-      if (!target) return;
-      target.status = target.status === "Available" ? "Sold" : "Available";
-      persist();
-      drawGallery();
-      drawAdmin();
-    }
-
-    function removeArt(id) {
-      items = items.filter((x) => x.id !== id);
-      cart = cart.filter((x) => x !== id);
-      persist();
-      drawCartBadge();
-      drawGallery();
-      drawAdmin();
-    }
-
-    function resetDefaultGallery() {
-      items = STARTER_ARTWORKS.map((x) => ({ ...x, reviews: [] }));
-      cart = [];
-      persist();
-      drawCartBadge();
-      drawGallery();
-      drawAdmin();
-    }
-
-    function drawAccount() {
-      const pill = document.getElementById("user-pill");
-      const authBtn = document.getElementById("auth-btn");
-      const outBtn = document.getElementById("logout-btn");
-      const panel = document.getElementById("orders-panel");
-      const info = document.getElementById("orders-user-info");
-      const list = document.getElementById("orders-list");
-
-      if (user) {
-        pill.textContent = user.name;
-        authBtn.classList.add("hidden");
-        outBtn.classList.remove("hidden");
-        panel.classList.remove("hidden");
-        info.textContent = `${user.name} • ${user.contact}`;
-
-        const mine = savedOrders.filter((o) => o.buyer === user.contact);
-        list.innerHTML = mine.length
-          ? mine.map((o) => `
-              <div class="row-item">
-                <div><strong>${o.code}</strong> — ${o.title} (${o.price})<br/><span class="card-desc">${o.method} • ${o.at}</span></div>
-                <button type="button" class="btn-primary btn-sm" onclick="openReviewModal('${o.artId}')">${t("leaveReview")}</button>
-              </div>
-            `).join("")
-          : `<p class="card-desc">0</p>`;
-      } else {
-        pill.textContent = "Guest";
-        authBtn.classList.remove("hidden");
-        outBtn.classList.add("hidden");
-        panel.classList.add("hidden");
-      }
-    }
-
-    function drawGallery() {
-      document.getElementById("count-pill").textContent = `${items.length}`;
-      document.getElementById("gallery").innerHTML = items.map((art) => {
-        const isSold = art.status === "Sold";
-        const canReview = hasUserPurchased(art.id);
-        const revList = Array.isArray(art.reviews) ? art.reviews : [];
-        const downloadName = `${art.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.jpg`;
-
-        return `
-          <article class="card">
-            <div class="img-wrap" onclick="inspectAndZoom('${art.id}')">
-              <img src="${art.img}" alt="${art.title}" />
-            </div>
-            <div class="card-body">
-              <span class="badge ${isSold ? "sold" : "avail"}">${art.status}</span>
-              <h3 class="card-title">${art.title}</h3>
-              <p class="card-desc">${art.desc}</p>
-
-              <div class="stats-row">
-                <span>${t("viewsLabel")}: <strong>${art.views || 0}</strong></span>
-                <span>${t("buyersLabel")}: <strong>${art.buyersCount || 0}</strong></span>
-              </div>
-
-              <p class="card-price">${art.price}</p>
-
-              <div class="action-grid">
-                <button type="button" class="btn-secondary btn-sm" onclick="addToCart('${art.id}')" ${isSold ? "disabled" : ""}>${t("addToCart")}</button>
-                <button type="button" class="btn-primary btn-sm" onclick="buyNow('${art.id}')" ${isSold ? "disabled" : ""}>${t("buyNow")}</button>
-              </div>
-
-              <a class="btn-link btn-wa btn-sm wa-full" href="${getWhatsAppLink(art)}" target="_blank" rel="noopener">${t("whatsapp")}</a>
-
-              <div class="action-grid">
-                <button type="button" class="btn-secondary btn-sm" onclick="inspectAndZoom('${art.id}')">${t("zoomDownload")}</button>
-                <a class="btn-secondary btn-sm" href="${art.img}" download="${downloadName}">Download</a>
-              </div>
-
-              <div class="reviews-box">
-                <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
-                  <strong>Reviews (${revList.length})</strong>
-                  ${canReview ? `<button type="button" class="btn-secondary btn-sm" onclick="openReviewModal('${art.id}')">${t("leaveReview")}</button>` : ""}
-                </div>
-                ${revList.map((r) => `
-                  <div class="review-entry">
-                    <strong>${r.author}</strong> • ★ ${r.rating}/5 (${r.date})<br/>
-                    <span>${r.comment}</span>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function drawAdmin() {
-      document.getElementById("admin-list").innerHTML = items.map((art) => `
-        <div class="row-item">
-          <span><strong>${art.title}</strong> (${art.price} • ${art.status})</span>
-          <div style="display: flex; gap: 6px;">
-            <button type="button" class="btn-secondary btn-sm" onclick="toggleSold('${art.id}')">Sold/Available</button>
-            <button type="button" class="btn-secondary btn-sm" onclick="removeArt('${art.id}')">Delete</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    applyLabels();
-    drawCartBadge();
-    drawAccount();
-    drawGallery();
-  </script>
-</body>
-</html>
+      <button type="button" class="btn-primary
