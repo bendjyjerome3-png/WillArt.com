@@ -3,15 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WillArt.com — Willer Fils-Aimé | Original Artwork &amp; Paintings</title>
+  <title>WillArt.com — Willer Fils-Aimé | Original Artwork</title>
   <style>
     :root {
       --bg: #111113;
       --card: #1b1b1f;
+      --panel: #16161a;
       --text: #f5f5f7;
       --muted: #b4b4bc;
       --accent: #e5a93c;
+      --accent-dark: #111113;
       --border: #2c2c32;
+      --success: #22c55e;
+      --danger: #ef4444;
     }
 
     * {
@@ -27,33 +31,96 @@
       line-height: 1.65;
     }
 
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(17, 17, 19, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    button, .btn {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    button:hover, .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+
     header {
-      padding: 52px 20px 38px;
+      padding: 48px 20px 36px;
       text-align: center;
       border-bottom: 1px solid var(--border);
       background: linear-gradient(180deg, #18181c 0%, #111113 100%);
     }
 
-    .brand-tag {
-      display: inline-block;
-      font-size: 0.9rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
     header h1 {
-      font-size: 2.2rem;
-      letter-spacing: 0.4px;
-      margin-bottom: 8px;
+      font-size: 2.15rem;
+      margin-bottom: 6px;
     }
 
     .roles {
       color: var(--accent);
       font-weight: 600;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       margin-bottom: 6px;
     }
 
@@ -65,10 +132,10 @@
     }
 
     .bio {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       color: var(--muted);
-      font-size: 0.98rem;
+      font-size: 0.97rem;
       text-align: left;
       white-space: pre-line;
       background: rgba(255, 255, 255, 0.02);
@@ -78,19 +145,18 @@
     }
 
     main {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 42px 20px 64px;
+      padding: 38px 20px 64px;
     }
 
-    .section-title {
-      font-size: 1.4rem;
-      margin-bottom: 24px;
+    .section-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
+      margin-bottom: 24px;
     }
 
     .gallery {
@@ -106,17 +172,11 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .artwork-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent);
     }
 
     .artwork-card img {
       width: 100%;
-      height: 260px;
+      height: 250px;
       object-fit: cover;
       background: #242429;
     }
@@ -128,10 +188,31 @@
       flex: 1;
     }
 
+    .status-badge {
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .status-available {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--success);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .status-sold {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
     .artwork-title {
       font-size: 1.1rem;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .artwork-meta {
@@ -148,20 +229,82 @@
       margin-bottom: 14px;
     }
 
-    .btn {
-      display: inline-block;
-      text-align: center;
-      text-decoration: none;
-      background: var(--accent);
-      color: #111113;
-      font-weight: 700;
-      padding: 10px 14px;
-      border-radius: 8px;
-      transition: opacity 0.2s ease;
+    .admin-box, .orders-box {
+      margin-top: 44px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
     }
 
-    .btn:hover {
-      opacity: 0.9;
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .order-item {
+      border-top: 1px solid var(--border);
+      padding: 12px 0;
+      font-size: 0.9rem;
+    }
+
+    .order-item:first-child {
+      border-top: none;
     }
 
     footer {
@@ -171,99 +314,439 @@
       color: var(--muted);
       font-size: 0.9rem;
     }
+
+    .hidden {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
 
+  <nav>
+    <div class="brand-logo">WillArt.com</div>
+    <div class="nav-actions">
+      <span class="pill" id="user-status">Guest (No Account Yet)</span>
+      <button class="btn-secondary btn-sm" id="btn-open-auth" onclick="openAuthModal()">Create Account / Sign In</button>
+      <button class="btn-secondary btn-sm hidden" id="btn-logout" onclick="logoutUser()">Sign Out</button>
+      <button class="btn-primary btn-sm" onclick="openAdminGate()">Quick Update (Admin)</button>
+    </div>
+  </nav>
+
   <header>
-    <p class="brand-tag" id="site-name">WillArt.com</p>
-    <h1 id="artist-name">Willer Fils-Aimé</h1>
-    <p class="roles" id="artist-roles">Artist • Painter • Songwriter • Author • Designer</p>
-    <p class="tagline" id="artist-tagline">Creating, inspiring, and preserving culture since 1975.</p>
+    <h1>Willer Fils-Aimé</h1>
+    <p class="roles">Artist • Painter • Songwriter • Author • Designer</p>
+    <p class="tagline">Creating, inspiring, and preserving culture since 1975.</p>
     <div class="bio" id="artist-bio"></div>
   </header>
 
   <main>
-    <div class="section-title">
+    <div class="section-header">
       <h2>Available Artworks</h2>
+      <span class="pill" id="art-count"></span>
     </div>
 
     <section class="gallery" id="gallery"></section>
+
+    <section class="orders-box hidden" id="my-orders-section">
+      <h3>My Account Orders &amp; Payment Methods</h3>
+      <p class="artwork-meta" id="account-summary"></p>
+      <div id="orders-list"></div>
+    </section>
+
+    <section class="admin-box hidden" id="admin-panel">
+      <div class="section-header" style="margin-bottom: 10px;">
+        <div>
+          <h3>Rapid Gallery Update Panel</h3>
+          <p class="artwork-meta">Add a new artwork or update price/availability immediately on this browser.</p>
+        </div>
+        <button class="btn-secondary btn-sm" onclick="closeAdminPanel()">Close Panel</button>
+      </div>
+
+      <div class="grid-2">
+        <input type="text" id="new-title" placeholder="Artwork title (e.g. Sunset in Cap-Haïtien)" />
+        <input type="text" id="new-medium" placeholder="Medium & size (e.g. Acrylic on canvas • 24x36 in)" />
+        <input type="text" id="new-price" placeholder="Price (e.g. $350 or Contact for Price)" />
+        <input type="text" id="new-image" placeholder="Image URL or filename (e.g. art4.jpg)" />
+      </div>
+      <div style="margin-top: 12px;">
+        <button class="btn-primary btn-sm" onclick="addArtwork()">+ Add Artwork Immediately</button>
+      </div>
+
+      <div id="admin-art-list" style="margin-top: 18px;"></div>
+    </section>
   </main>
 
   <footer>
-    <p>© <span id="year"></span> <span id="footer-brand">WillArt.com — Willer Fils-Aimé</span>. All rights reserved.</p>
+    <p>© <span id="year"></span> WillArt.com — Willer Fils-Aimé. All rights reserved.</p>
   </footer>
 
-  <script>
-    // Replace with Willer's WhatsApp number (country code + number, no + or spaces, e.g. "50930000000")
-    const WHATSAPP_NUMBER = "50900000000";
+  <!-- Account Creation / Sign In Modal -->
+  <div class="modal-backdrop" id="auth-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="auth-modal-title">Create Your WillArt.com Account</h3>
+        <button class="btn-secondary btn-sm" onclick="closeModal('auth-modal')">✕</button>
+      </div>
+      <p class="artwork-meta" style="margin-bottom: 12px;">
+        Create an account first so you can buy artworks, select a payment method, and track your order.
+      </p>
+      <div class="field">
+        <label for="acc-name">Full Name</label>
+        <input type="text" id="acc-name" placeholder="Your full name" />
+      </div>
+      <div class="field">
+        <label for="acc-email">Email or Phone</label>
+        <input type="text" id="acc-email" placeholder="you@example.com or +1..." />
+      </div>
+      <div class="field">
+        <label for="acc-password">Password</label>
+        <input type="password" id="acc-password" placeholder="Create a password" />
+      </div>
+      <button class="btn-primary" style="width: 100%;" onclick="saveAccount()">Create Account &amp; Continue</button>
+    </div>
+  </div>
 
-    const siteInfo = {
-      brand: "WillArt.com",
-      artistName: "Willer Fils-Aimé",
-      roles: "Artist • Painter • Songwriter • Author • Designer",
-      tagline: "Creating, inspiring, and preserving culture since 1975.",
-      bio: `Willer Fils-Aime is a Haitian-American artist, painter, songwriter, author, and designer with over 50 years of creative experience. Since 1975, he has produced artwork, music, and cultural projects that celebrate Haitian heritage, faith, history, and community.
+  <!-- Checkout / Payment Modal (Only accessible after account exists) -->
+  <div class="modal-backdrop" id="checkout-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Complete Artwork Purchase</h3>
+        <button class="btn-secondary btn-sm" onclick="closeModal('checkout-modal')">✕</button>
+      </div>
+      <p class="artwork-meta" id="checkout-art-info" style="margin-bottom: 14px;"></p>
+
+      <div class="field">
+        <label for="payment-method">Choose Payment Method</label>
+        <select id="payment-method">
+          <option value="Card / Virtual Visa">Card / Virtual Visa</option>
+          <option value="Bank / Money Transfer">Bank / Money Transfer</option>
+          <option value="WhatsApp Direct Invoice">WhatsApp Direct Invoice</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="shipping-note">Delivery Address / Notes</label>
+        <textarea id="shipping-note" rows="2" placeholder="City, country, or special instructions"></textarea>
+      </div>
+
+      <button class="btn-primary" style="width: 100%;" onclick="confirmOrder()">Confirm Order &amp; Payment</button>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "50900000000";
+    const ADMIN_PIN = "2026";
+
+    const BIO_TEXT = `Willer Fils-Aime is a Haitian-American artist, painter, songwriter, author, and designer with over 50 years of creative experience. Since 1975, he has produced artwork, music, and cultural projects that celebrate Haitian heritage, faith, history, and community.
 
 In 1978, he won First Prize in a national art exhibition organized by Le Nouvelliste, Haiti's leading newspaper. His artistic career has continued to flourish through painting, songwriting, monument design, and cultural preservation. He is the author of his first art book, Brushstrokes of Survival, which reflects his lifelong journey of creativity and resilience.
 
 Born in Ferrier in 1959, Haiti, and educated at Collège Adventiste du Cap-Haïtien, Willer later earned a Bachelor's Degree in Healthcare Administration from Brown Mackie College of Miramar on May 3, 2017. His public artwork includes the design of the Haitian Savannah Monument in Franklin Square, Georgia. His paintings have been collected and exhibited internationally, including works such as Haitian Street Scene (1978).
 
-Today, Willer continues to inspire audiences through art, music, design, and community engagement, sharing a legacy of creativity, cultural pride, and artistic excellence.`
-    };
+Today, Willer continues to inspire audiences through art, music, design, and community engagement, sharing a legacy of creativity, cultural pride, and artistic excellence.`;
 
-    const artworks = [
+    const DEFAULT_ARTWORKS = [
       {
+        id: "art-1",
         title: "Haitian Street Scene (1978)",
         medium: "Original Painting • Add dimensions",
         price: "Contact for Price",
+        status: "Available",
         image: "https://via.placeholder.com/600x400?text=Haitian+Street+Scene+(1978)"
       },
       {
+        id: "art-2",
         title: "Artwork #2",
         medium: "Medium • Dimensions",
         price: "$200",
+        status: "Available",
         image: "https://via.placeholder.com/600x400?text=Artwork+2"
       },
       {
+        id: "art-3",
         title: "Artwork #3",
         medium: "Medium • Dimensions",
         price: "$250",
+        status: "Available",
         image: "https://via.placeholder.com/600x400?text=Artwork+3"
       }
     ];
 
-    document.title = `${siteInfo.brand} — ${siteInfo.artistName}`;
-    document.getElementById("site-name").textContent = siteInfo.brand;
-    document.getElementById("artist-name").textContent = siteInfo.artistName;
-    document.getElementById("artist-roles").textContent = siteInfo.roles;
-    document.getElementById("artist-tagline").textContent = siteInfo.tagline;
-    document.getElementById("artist-bio").textContent = siteInfo.bio;
-    document.getElementById("footer-brand").textContent = `${siteInfo.brand} — ${siteInfo.artistName}`;
+    let artworks = JSON.parse(localStorage.getItem("willart_artworks")) || DEFAULT_ARTWORKS;
+    let currentUser = JSON.parse(localStorage.getItem("willart_user")) || null;
+    let orders = JSON.parse(localStorage.getItem("willart_orders")) || [];
+    let selectedArtworkForBuy = null;
+
+    document.getElementById("artist-bio").textContent = BIO_TEXT;
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    const galleryEl = document.getElementById("gallery");
+    function saveState() {
+      localStorage.setItem("willart_artworks", JSON.stringify(artworks));
+      localStorage.setItem("willart_orders", JSON.stringify(orders));
+      if (currentUser) {
+        localStorage.setItem("willart_user", JSON.stringify(currentUser));
+      } else {
+        localStorage.removeItem("willart_user");
+      }
+    }
 
-    artworks.forEach((art) => {
-      const msg = encodeURIComponent(
-        `Hello ${siteInfo.artistName} (${siteInfo.brand}), I am interested in this artwork: "${art.title}" (${art.price}). Is it still available?`
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function openAuthModal() {
+      openModal("auth-modal");
+    }
+
+    function saveAccount() {
+      const name = document.getElementById("acc-name").value.trim();
+      const contact = document.getElementById("acc-email").value.trim();
+      const pass = document.getElementById("acc-password").value.trim();
+
+      if (!name || !contact || !pass) {
+        alert("Please fill in your name, email/phone, and password.");
+        return;
+      }
+
+      currentUser = { name, contact };
+      saveState();
+      closeModal("auth-modal");
+      renderUserUI();
+
+      if (selectedArtworkForBuy) {
+        openCheckoutModal(selectedArtworkForBuy);
+      }
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      selectedArtworkForBuy = null;
+      saveState();
+      renderUserUI();
+    }
+
+    function handleBuyClick(artworkId) {
+      const art = artworks.find((item) => item.id === artworkId);
+      if (!art) return;
+      if (art.status === "Sold") {
+        alert("This artwork is marked as Sold.");
+        return;
+      }
+
+      selectedArtworkForBuy = art;
+
+      // Require account creation before proceeding to purchase & payment options
+      if (!currentUser) {
+        openAuthModal();
+        return;
+      }
+
+      openCheckoutModal(art);
+    }
+
+    function openCheckoutModal(art) {
+      document.getElementById("checkout-art-info").textContent =
+        `${art.title} (${art.medium}) — ${art.price}`;
+      openModal("checkout-modal");
+    }
+
+    function confirmOrder() {
+      if (!currentUser || !selectedArtworkForBuy) return;
+
+      const paymentMethod = document.getElementById("payment-method").value;
+      const note = document.getElementById("shipping-note").value.trim();
+
+      const newOrder = {
+        id: "ORD-" + Date.now().toString().slice(-6),
+        buyer: currentUser.name,
+        contact: currentUser.contact,
+        artworkTitle: selectedArtworkForBuy.title,
+        price: selectedArtworkForBuy.price,
+        paymentMethod,
+        note,
+        date: new Date().toLocaleString()
+      };
+
+      orders.unshift(newOrder);
+      saveState();
+      closeModal("checkout-modal");
+      renderOrdersUI();
+
+      const waText = encodeURIComponent(
+        `Hello WillArt.com, I created an account (${currentUser.name} - ${currentUser.contact}) and want to complete purchase for "${selectedArtworkForBuy.title}" (${selectedArtworkForBuy.price}) via ${paymentMethod}. ${note ? "Note: " + note : ""}`
       );
-      const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
 
-      const card = document.createElement("article");
-      card.className = "artwork-card";
-      card.innerHTML = `
-        <img src="${art.image}" alt="${art.title}" />
-        <div class="artwork-body">
-          <h3 class="artwork-title">${art.title}</h3>
-          <p class="artwork-meta">${art.medium}</p>
-          <p class="price">${art.price}</p>
-          <a class="btn" href="${waLink}" target="_blank" rel="noopener">Order on WhatsApp</a>
-        </div>
-      `;
-      galleryEl.appendChild(card);
-    });
+      const goWa = confirm(
+        `Order ${newOrder.id} saved under your account (${paymentMethod}). Would you also like to send confirmation to WhatsApp now?`
+      );
+      if (goWa) {
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`, "_blank", "noopener");
+      }
+
+      selectedArtworkForBuy = null;
+    }
+
+    function openAdminGate() {
+      const pin = prompt("Enter Admin PIN for rapid updates (default: 2026):");
+      if (pin === ADMIN_PIN) {
+        document.getElementById("admin-panel").classList.remove("hidden");
+        renderAdminArtList();
+      } else if (pin !== null) {
+        alert("Incorrect PIN.");
+      }
+    }
+
+    function closeAdminPanel() {
+      document.getElementById("admin-panel").classList.add("hidden");
+    }
+
+    function addArtwork() {
+      const title = document.getElementById("new-title").value.trim();
+      const medium = document.getElementById("new-medium").value.trim() || "Original Artwork";
+      const price = document.getElementById("new-price").value.trim() || "Contact for Price";
+      const image =
+        document.getElementById("new-image").value.trim() ||
+        `https://via.placeholder.com/600x400?text=${encodeURIComponent(title || "Artwork")}`;
+
+      if (!title) {
+        alert("Please enter an artwork title.");
+        return;
+      }
+
+      artworks.unshift({
+        id: "art-" + Date.now(),
+        title,
+        medium,
+        price,
+        status: "Available",
+        image
+      });
+
+      saveState();
+      document.getElementById("new-title").value = "";
+      document.getElementById("new-medium").value = "";
+      document.getElementById("new-price").value = "";
+      document.getElementById("new-image").value = "";
+
+      renderGallery();
+      renderAdminArtList();
+    }
+
+    function toggleArtworkStatus(id) {
+      const item = artworks.find((a) => a.id === id);
+      if (!item) return;
+      item.status = item.status === "Available" ? "Sold" : "Available";
+      saveState();
+      renderGallery();
+      renderAdminArtList();
+    }
+
+    function deleteArtwork(id) {
+      artworks = artworks.filter((a) => a.id !== id);
+      saveState();
+      renderGallery();
+      renderAdminArtList();
+    }
+
+    function renderUserUI() {
+      const statusPill = document.getElementById("user-status");
+      const btnAuth = document.getElementById("btn-open-auth");
+      const btnLogout = document.getElementById("btn-logout");
+
+      if (currentUser) {
+        statusPill.textContent = `Account: ${currentUser.name}`;
+        btnAuth.classList.add("hidden");
+        btnLogout.classList.remove("hidden");
+      } else {
+        statusPill.textContent = "Guest (No Account Yet)";
+        btnAuth.classList.remove("hidden");
+        btnLogout.classList.add("hidden");
+      }
+
+      renderOrdersUI();
+    }
+
+    function renderOrdersUI() {
+      const section = document.getElementById("my-orders-section");
+      const summary = document.getElementById("account-summary");
+      const list = document.getElementById("orders-list");
+
+      if (!currentUser) {
+        section.classList.add("hidden");
+        return;
+      }
+
+      section.classList.remove("hidden");
+      summary.textContent = `Signed in as ${currentUser.name} (${currentUser.contact})`;
+
+      const userOrders = orders.filter((o) => o.contact === currentUser.contact);
+      if (userOrders.length === 0) {
+        list.innerHTML = `<p class="order-item" style="color: var(--muted);">No orders yet. Click "Buy Artwork" on any available painting to choose a payment method.</p>`;
+        return;
+      }
+
+      list.innerHTML = userOrders
+        .map(
+          (o) => `
+          <div class="order-item">
+            <strong>${o.id}</strong> — ${o.artworkTitle} (<strong>${o.price}</strong>)<br/>
+            <span class="artwork-meta">Payment: ${o.paymentMethod} • ${o.date}</span>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderGallery() {
+      const galleryEl = document.getElementById("gallery");
+      document.getElementById("art-count").textContent = `${artworks.length} Artworks`;
+
+      galleryEl.innerHTML = artworks
+        .map((art) => {
+          const isSold = art.status === "Sold";
+          return `
+            <article class="artwork-card">
+              <img src="${art.image}" alt="${art.title}" />
+              <div class="artwork-body">
+                <span class="status-badge ${isSold ? "status-sold" : "status-available"}">${art.status}</span>
+                <h3 class="artwork-title">${art.title}</h3>
+                <p class="artwork-meta">${art.medium}</p>
+                <p class="price">${art.price}</p>
+                <button class="btn-primary" onclick="handleBuyClick('${art.id}')" ${isSold ? "disabled" : ""}>
+                  ${isSold ? "Sold Out" : "Buy Artwork"}
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function renderAdminArtList() {
+      const container = document.getElementById("admin-art-list");
+      container.innerHTML = artworks
+        .map(
+          (art) => `
+          <div class="order-item" style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <div>
+              <strong>${art.title}</strong> — ${art.price} (${art.status})
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn-secondary btn-sm" onclick="toggleArtworkStatus('${art.id}')">Toggle Sold/Available</button>
+              <button class="btn-secondary btn-sm" onclick="deleteArtwork('${art.id}')">Delete</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    renderUserUI();
+    renderGallery();
   </script>
 </body>
 </html>
