@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WillArt.com — Willer Fils-Aimé | Original Artwork &amp; Paintings</title>
+  <style>
+    :root {
+      --bg: #111113;
+      --card: #1b1b1f;
+      --text: #f5f5f7;
+      --muted: #b4b4bc;
+      --accent: #e5a93c;
+      --border: #2c2c32;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    header {
+      padding: 52px 20px 38px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #18181c 0%, #111113 100%);
+    }
+
+    .brand-tag {
+      display: inline-block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+    }
+
+    .roles {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+    }
+
+    .tagline {
+      color: var(--text);
+      font-style: italic;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .bio {
+      max-width: 760px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 0.98rem;
+      text-align: left;
+      white-space: pre-line;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 42px 20px 64px;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .artwork-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .artwork-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .artwork-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      background: #242429;
+    }
+
+    .artwork-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .artwork-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .artwork-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: auto;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #111113;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 8px;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <p class="brand-tag" id="site-name">WillArt.com</p>
+    <h1 id="artist-name">Willer Fils-Aimé</h1>
+    <p class="roles" id="artist-roles">Artist • Painter • Songwriter • Author • Designer</p>
+    <p class="tagline" id="artist-tagline">Creating, inspiring, and preserving culture since 1975.</p>
+    <div class="bio" id="artist-bio"></div>
+  </header>
+
+  <main>
+    <div class="section-title">
+      <h2>Available Artworks</h2>
+    </div>
+
+    <section class="gallery" id="gallery"></section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> <span id="footer-brand">WillArt.com — Willer Fils-Aimé</span>. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Replace with Willer's WhatsApp number (country code + number, no + or spaces, e.g. "50930000000")
+    const WHATSAPP_NUMBER = "50900000000";
+
+    const siteInfo = {
+      brand: "WillArt.com",
+      artistName: "Willer Fils-Aimé",
+      roles: "Artist • Painter • Songwriter • Author • Designer",
+      tagline: "Creating, inspiring, and preserving culture since 1975.",
+      bio: `Willer Fils-Aime is a Haitian-American artist, painter, songwriter, author, and designer with over 50 years of creative experience. Since 1975, he has produced artwork, music, and cultural projects that celebrate Haitian heritage, faith, history, and community.
+
+In 1978, he won First Prize in a national art exhibition organized by Le Nouvelliste, Haiti's leading newspaper. His artistic career has continued to flourish through painting, songwriting, monument design, and cultural preservation. He is the author of his first art book, Brushstrokes of Survival, which reflects his lifelong journey of creativity and resilience.
+
+Born in Ferrier in 1959, Haiti, and educated at Collège Adventiste du Cap-Haïtien, Willer later earned a Bachelor's Degree in Healthcare Administration from Brown Mackie College of Miramar on May 3, 2017. His public artwork includes the design of the Haitian Savannah Monument in Franklin Square, Georgia. His paintings have been collected and exhibited internationally, including works such as Haitian Street Scene (1978).
+
+Today, Willer continues to inspire audiences through art, music, design, and community engagement, sharing a legacy of creativity, cultural pride, and artistic excellence.`
+    };
+
+    const artworks = [
+      {
+        title: "Haitian Street Scene (1978)",
+        medium: "Original Painting • Add dimensions",
+        price: "Contact for Price",
+        image: "https://via.placeholder.com/600x400?text=Haitian+Street+Scene+(1978)"
+      },
+      {
+        title: "Artwork #2",
+        medium: "Medium • Dimensions",
+        price: "$200",
+        image: "https://via.placeholder.com/600x400?text=Artwork+2"
+      },
+      {
+        title: "Artwork #3",
+        medium: "Medium • Dimensions",
+        price: "$250",
+        image: "https://via.placeholder.com/600x400?text=Artwork+3"
+      }
+    ];
+
+    document.title = `${siteInfo.brand} — ${siteInfo.artistName}`;
+    document.getElementById("site-name").textContent = siteInfo.brand;
+    document.getElementById("artist-name").textContent = siteInfo.artistName;
+    document.getElementById("artist-roles").textContent = siteInfo.roles;
+    document.getElementById("artist-tagline").textContent = siteInfo.tagline;
+    document.getElementById("artist-bio").textContent = siteInfo.bio;
+    document.getElementById("footer-brand").textContent = `${siteInfo.brand} — ${siteInfo.artistName}`;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const galleryEl = document.getElementById("gallery");
+
+    artworks.forEach((art) => {
+      const msg = encodeURIComponent(
+        `Hello ${siteInfo.artistName} (${siteInfo.brand}), I am interested in this artwork: "${art.title}" (${art.price}). Is it still available?`
+      );
+      const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+
+      const card = document.createElement("article");
+      card.className = "artwork-card";
+      card.innerHTML = `
+        <img src="${art.image}" alt="${art.title}" />
+        <div class="artwork-body">
+          <h3 class="artwork-title">${art.title}</h3>
+          <p class="artwork-meta">${art.medium}</p>
+          <p class="price">${art.price}</p>
+          <a class="btn" href="${waLink}" target="_blank" rel="noopener">Order on WhatsApp</a>
+        </div>
+      `;
+      galleryEl.appendChild(card);
+    });
+  </script>
+</body>
+</html>
