@@ -336,9 +336,9 @@
     <div class="brand-logo">WillArt.com</div>
     <div class="nav-actions">
       <span class="pill" id="user-status">Guest (No Account Yet)</span>
-      <button class="btn-secondary btn-sm" id="btn-open-auth" onclick="openAuthModal()">Create Account / Sign In</button>
-      <button class="btn-secondary btn-sm hidden" id="btn-logout" onclick="logoutUser()">Sign Out</button>
-      <button class="btn-primary btn-sm" onclick="openAdminGate()">Quick Update (Admin)</button>
+      <button type="button" class="btn-secondary btn-sm" id="btn-open-auth" onclick="openAuthModal()">Create Account / Sign In</button>
+      <button type="button" class="btn-secondary btn-sm hidden" id="btn-logout" onclick="logoutUser()">Sign Out</button>
+      <button type="button" class="btn-primary btn-sm" onclick="openAdminGate()">Quick Update (Admin)</button>
     </div>
   </nav>
 
@@ -369,7 +369,7 @@
           <h3>Rapid Gallery Update Panel</h3>
           <p class="artwork-desc" style="margin-bottom: 0;">Add a new artwork or update price/availability immediately in this browser.</p>
         </div>
-        <button class="btn-secondary btn-sm" onclick="closeAdminPanel()">Close Panel</button>
+        <button type="button" class="btn-secondary btn-sm" onclick="closeAdminPanel()">Close Panel</button>
       </div>
 
       <div class="grid-2">
@@ -379,7 +379,7 @@
         <input type="text" id="new-desc" placeholder="Beautiful description of the painting" />
       </div>
       <div style="margin-top: 12px;">
-        <button class="btn-primary btn-sm" onclick="addArtwork()">+ Add Artwork Immediately</button>
+        <button type="button" class="btn-primary btn-sm" onclick="addArtwork()">+ Add Artwork Immediately</button>
       </div>
 
       <div id="admin-art-list" style="margin-top: 18px;"></div>
@@ -390,12 +390,12 @@
     <p>© <span id="year"></span> WillArt.com — Willer Fils-Aimé. All rights reserved.</p>
   </footer>
 
-  <!-- Account Creation Modal (Password entered twice for confirmation) -->
+  <!-- Account Creation Modal -->
   <div class="modal-backdrop" id="auth-modal">
     <div class="modal">
       <div class="modal-header">
         <h3>Create Your WillArt.com Account</h3>
-        <button class="btn-secondary btn-sm" onclick="closeModal('auth-modal')">✕</button>
+        <button type="button" class="btn-secondary btn-sm" onclick="closeModal('auth-modal')">✕</button>
       </div>
       <p class="artwork-desc" style="margin-bottom: 12px;">
         Create your account first so you can buy paintings, choose a payment method, and track your orders.
@@ -417,7 +417,7 @@
         <input type="password" id="acc-password-confirm" placeholder="Type the same password again" />
       </div>
       <p class="form-error" id="auth-error"></p>
-      <button class="btn-primary" style="width: 100%;" onclick="saveAccount()">Create Account &amp; Continue</button>
+      <button type="button" class="btn-primary" style="width: 100%;" onclick="saveAccount()">Create Account &amp; Continue</button>
     </div>
   </div>
 
@@ -426,7 +426,7 @@
     <div class="modal">
       <div class="modal-header">
         <h3>Complete Artwork Purchase</h3>
-        <button class="btn-secondary btn-sm" onclick="closeModal('checkout-modal')">✕</button>
+        <button type="button" class="btn-secondary btn-sm" onclick="closeModal('checkout-modal')">✕</button>
       </div>
       <p class="artwork-desc" id="checkout-art-info" style="margin-bottom: 14px;"></p>
 
@@ -444,14 +444,14 @@
         <textarea id="shipping-note" rows="2" placeholder="City, country, or delivery details"></textarea>
       </div>
 
-      <button class="btn-primary" style="width: 100%;" onclick="confirmOrder()">Confirm Order &amp; Payment</button>
+      <button type="button" class="btn-primary" style="width: 100%;" onclick="confirmOrder()">Confirm Order &amp; Payment</button>
     </div>
   </div>
 
   <script>
     const WHATSAPP_NUMBER = "50900000000";
     const ADMIN_PIN = "2026";
-    const GALLERY_VERSION = "v2";
+    const GALLERY_VERSION = "v3";
 
     const BIO_TEXT = `Willer Fils-Aime is a Haitian-American artist, painter, songwriter, author, and designer with over 50 years of creative experience. Since 1975, he has produced artwork, music, and cultural projects that celebrate Haitian heritage, faith, history, and community.
 
@@ -468,7 +468,7 @@ Today, Willer continues to inspire audiences through art, music, design, and com
         description: "A warm, vibrant scene of community life, friendship, and everyday joy beneath swaying palms and flamboyant blossoms.",
         price: "$380",
         status: "Available",
-        image: "images/IMG-20261206-WA0040.jpg[span_3](start_span)"[span_3](end_span)
+        image: "images/IMG-20261206-WA0040.jpg"
       },
       {
         id: "art-2",
@@ -476,7 +476,7 @@ Today, Willer continues to inspire audiences through art, music, design, and com
         description: "Sunlit cottages, blooming trees, and free-roaming poultry set against lush hills in a peaceful rural Haitian morning.",
         price: "$360",
         status: "Available",
-        image: "images/IMG-20261206-WA0041.jpg[span_4](start_span)"[span_4](end_span)
+        image: "images/IMG-20261206-WA0041.jpg"
       },
       {
         id: "art-3",
@@ -484,7 +484,7 @@ Today, Willer continues to inspire audiences through art, music, design, and com
         description: "An expressive, bold figurative composition set along a winding garden path framed by tropical foliage and flowing water.",
         price: "$420",
         status: "Available",
-        image: "images/IMG-20261206-WA0036.jpg[span_5](start_span)"[span_5](end_span)
+        image: "images/IMG-20261206-WA0036.jpg"
       },
       {
         id: "art-4",
@@ -492,7 +492,7 @@ Today, Willer continues to inspire audiences through art, music, design, and com
         description: "Rich warm tones contrast with a striking sky-blue cap in an expressive portrait capturing poise, depth, and character.",
         price: "$320",
         status: "Available",
-        image: "images/IMG-20261206-WA0032.jpg[span_6](start_span)"[span_6](end_span)
+        image: "images/IMG-20261206-WA0032.jpg"
       },
       {
         id: "art-5",
@@ -500,7 +500,7 @@ Today, Willer continues to inspire audiences through art, music, design, and com
         description: "A lush waterfall scene blending folklore, music, and tropical nature where river spirits and village life meet.",
         price: "$490",
         status: "Available",
-        image: "images/IMG-20261206-WA0039.jpg[span_7](start_span)"[span_7](end_span)
+        image: "images/IMG-20261206-WA0039.jpg"
       },
       {
         id: "art-6",
@@ -508,7 +508,7 @@ Today, Willer continues to inspire audiences through art, music, design, and com
         description: "Detailed plumage in deep greens, golds, and crimson highlights a regal rooster standing beside clear moving water.",
         price: "$340",
         status: "Available",
-        image: "images/IMG-20261206-WA0035.jpg[span_8](start_span)"[span_8](end_span)
+        image: "images/IMG-20261206-WA0035.jpg"
       },
       {
         id: "art-7",
@@ -516,15 +516,23 @@ Today, Willer continues to inspire audiences through art, music, design, and com
         description: "A heartfelt portrait celebrating identity, faith, and calm strength framed by soft sunlit leaves and sky.",
         price: "$350",
         status: "Available",
-        image: "images/IMG-20261206-WA0031.jpg[span_9](start_span)"[span_9](end_span)
+        image: "images/IMG-20261206-WA0031.jpg"
       },
       {
         id: "art-8",
+        title: "River Crossing & White Horse",
+        description: "A romantic countryside scene featuring a bride on a white horse crossing a clear river beneath distant mountains and clouds.",
+        price: "$460",
+        status: "Available",
+        image: "images/IMG-20261206-WA0034.jpg"
+      },
+      {
+        id: "art-9",
         title: "Rainbow Over the Valley Road",
         description: "A sweeping mountain landscape crowned by a rainbow, linking valley travelers, lush trees, and distant peaks.",
         price: "$440",
         status: "Available",
-        image: "images/IMG-20261206-WA0038.jpg[span_10](start_span)"[span_10](end_span)
+        image: "images/IMG-20261206-WA0038.jpg"
       }
     ];
 
@@ -678,7 +686,7 @@ Today, Willer continues to inspire audiences through art, music, design, and com
       const price = document.getElementById("new-price").value.trim() || "Contact for Price";
       const image =
         document.getElementById("new-image").value.trim() ||
-        "images/IMG-20261206-WA0040.jpg";[span_11](start_span)[span_11](end_span)
+        "images/IMG-20261206-WA0040.jpg";
       const description =
         document.getElementById("new-desc").value.trim() ||
         "Original painting by Willer Fils-Aimé.";
@@ -787,7 +795,7 @@ Today, Willer continues to inspire audiences through art, music, design, and com
                 <h3 class="artwork-title">${art.title}</h3>
                 <p class="artwork-desc">${art.description}</p>
                 <p class="price">${art.price}</p>
-                <button class="btn-primary" onclick="handleBuyClick('${art.id}')" ${isSold ? "disabled" : ""}>
+                <button type="button" class="btn-primary" onclick="handleBuyClick('${art.id}')" ${isSold ? "disabled" : ""}>
                   ${isSold ? "Sold Out" : "Buy Artwork"}
                 </button>
               </div>
@@ -807,8 +815,8 @@ Today, Willer continues to inspire audiences through art, music, design, and com
               <strong>${art.title}</strong> — ${art.price} (${art.status})
             </div>
             <div style="display: flex; gap: 8px;">
-              <button class="btn-secondary btn-sm" onclick="toggleArtworkStatus('${art.id}')">Toggle Sold/Available</button>
-              <button class="btn-secondary btn-sm" onclick="deleteArtwork('${art.id}')">Delete</button>
+              <button type="button" class="btn-secondary btn-sm" onclick="toggleArtworkStatus('${art.id}')">Toggle Sold/Available</button>
+              <button type="button" class="btn-secondary btn-sm" onclick="deleteArtwork('${art.id}')">Delete</button>
             </div>
           </div>
         `
